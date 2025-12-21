@@ -130,8 +130,8 @@
 }
 
 .code-panel {
-  width: 380px;
-  min-width: 320px;
+  width: 760px;
+  min-width: 640px;
   background: var(--card-bg);
   border-radius: 8px;
   border: 1px solid var(--border-color);

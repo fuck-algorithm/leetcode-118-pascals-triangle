@@ -49,9 +49,18 @@ export function Canvas({ currentStep, numRows }: CanvasProps) {
       .attr('d', 'M0,-5L10,0L0,5')
       .attr('fill', '#f59e0b');
 
-    // 创建主容器
+    // 计算画布高度
+    const height = container.clientHeight;
+    
+    // 预计算三角形的总高度，用于垂直居中
+    const tempNodeRadius = Math.max(20, Math.min(30, 300 / numRows));
+    const tempVerticalSpacing = tempNodeRadius * 2.2;
+    const triangleHeight = (numRows - 1) * tempVerticalSpacing + tempNodeRadius * 2;
+    const verticalOffset = Math.max(40, (height - triangleHeight) / 2);
+
+    // 创建主容器 - 水平居中已有，添加垂直居中
     const mainGroup = svg.append('g')
-      .attr('transform', `translate(${width / 2 + transform.x}, ${40 + transform.y}) scale(${transform.scale})`);
+      .attr('transform', `translate(${width / 2 + transform.x}, ${verticalOffset + transform.y}) scale(${transform.scale})`);
 
     const triangleState = currentStep.triangleState;
     const nodeRadius = Math.max(20, Math.min(30, 300 / numRows));
@@ -207,7 +216,7 @@ export function Canvas({ currentStep, numRows }: CanvasProps) {
       .on('zoom', (event) => {
         setTransform({
           x: event.transform.x - width / 2,
-          y: event.transform.y - 40,
+          y: event.transform.y - verticalOffset,
           scale: event.transform.k,
         });
       });
