@@ -1,0 +1,131 @@
+.canvas-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.canvas-svg {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.canvas-svg:active {
+  cursor: grabbing;
+}
+
+.canvas-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.canvas-control-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.canvas-control-btn:hover {
+  background: var(--bg-color);
+  color: var(--primary-color);
+}
+
+.step-info {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  font-size: 13px;
+}
+
+.step-info-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.step-info-desc {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* D3 元素样式 */
+.triangle-node {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.triangle-node circle {
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.triangle-node text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.triangle-node.active circle {
+  stroke: var(--node-active);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.5));
+}
+
+.triangle-node.computing circle {
+  stroke: var(--warning-color);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+}
+
+.triangle-node.completed circle {
+  fill: var(--node-active);
+}
+
+.arrow-line {
+  stroke: var(--warning-color);
+  stroke-width: 2;
+  fill: none;
+  marker-end: url(#arrowhead);
+}
+
+.arrow-label {
+  font-size: 11px;
+  fill: var(--warning-color);
+  font-weight: 500;
+}
+
+.annotation-text {
+  font-size: 11px;
+  fill: var(--text-secondary);
+}
+
+.row-label {
+  font-size: 12px;
+  fill: var(--text-secondary);
+  font-weight: 500;
+}
+
+.formula-text {
+  font-size: 12px;
+  fill: var(--primary-color);
+  font-weight: 500;
+}

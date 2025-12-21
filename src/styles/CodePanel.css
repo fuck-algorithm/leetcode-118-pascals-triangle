@@ -1,0 +1,129 @@
+.code-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-color);
+}
+
+.code-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.language-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.language-tab {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.language-tab:hover {
+  background: var(--border-color);
+}
+
+.language-tab.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.code-container {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #1e1e1e;
+}
+
+.code-line {
+  display: flex;
+  align-items: flex-start;
+  min-height: 21px;
+  padding: 0 4px;
+  border-radius: 2px;
+  transition: background 0.2s;
+}
+
+.code-line.highlighted {
+  background: rgba(255, 255, 0, 0.15);
+}
+
+.code-line.current {
+  background: rgba(59, 130, 246, 0.3);
+  border-left: 3px solid var(--primary-color);
+  margin-left: -3px;
+}
+
+.line-number {
+  width: 32px;
+  min-width: 32px;
+  text-align: right;
+  padding-right: 12px;
+  color: #6b7280;
+  user-select: none;
+}
+
+.line-content {
+  flex: 1;
+  white-space: pre;
+  color: #d4d4d4;
+}
+
+.line-variables {
+  margin-left: 16px;
+  padding: 2px 8px;
+  background: rgba(16, 185, 129, 0.2);
+  border-radius: 4px;
+  font-size: 11px;
+  color: #10b981;
+  white-space: nowrap;
+}
+
+/* 语法高亮 */
+.token-keyword {
+  color: #c586c0;
+}
+
+.token-type {
+  color: #4ec9b0;
+}
+
+.token-function {
+  color: #dcdcaa;
+}
+
+.token-number {
+  color: #b5cea8;
+}
+
+.token-string {
+  color: #ce9178;
+}
+
+.token-comment {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.token-operator {
+  color: #d4d4d4;
+}
+
+.token-bracket {
+  color: #ffd700;
+}
+
+.token-variable {
+  color: #9cdcfe;
+}
