@@ -2,6 +2,28 @@
 export type Language = 'java' | 'python' | 'golang' | 'javascript';
 
 // 算法步骤
+/** 单个调用栈帧 */
+export interface StackFrame {
+  /** 函数名，如 generate / innerLoop */
+  name: string;
+  /** 该帧当前所在代码行（语言无关的语义行） */
+  line: number;
+  /** 该帧可见的局部变量（key=变量名，value=值） */
+  locals: Record<string, LocalVariable>;
+}
+
+/** 局部变量 */
+export interface LocalVariable {
+  /** 变量名，如 i、j、row */
+  name: string;
+  /** 值的字符串表示（number/string/array 都转成展示串） */
+  value: string;
+  /** 变量类型标记，用于配色区分 */
+  kind: 'index' | 'value' | 'array' | 'counter' | 'result';
+  /** 是否在本步骤刚被赋值/变更（高亮用） */
+  changed?: boolean;
+}
+
 export interface AlgorithmStep {
   id: number;
   description: string;
@@ -28,6 +50,10 @@ export interface AlgorithmStep {
     position: [number, number];
     text: string;
   };
+  // 新增：调用栈（随进度变化），最末一帧是当前执行点
+  callStack: StackFrame[];
+  // 新增：当前局部变量（扁平化展示，等同 callStack 最末帧的 locals 的超集）
+  locals: LocalVariable[];
 }
 
 // 代码定义
