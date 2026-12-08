@@ -1,7 +1,5 @@
-# 118. 杨辉三角 - 算法可视化
+# 118. 杨辉三角
 
-LeetCode 第 118 题「杨辉三角」的算法可视化演示。
+通过分步动画理解杨辉三角的递推过程。
 
-## 在线演示
-
-👉 [https://fuck-algorithm.github.io/leetcode-118-pascals-triangle/](https://fuck-algorithm.github.io/leetcode-118-pascals-triangle/)
+[在线演示](https://fuck-algorithm.github.io/leetcode-118-pascals-triangle/)

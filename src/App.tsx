@@ -124,8 +124,8 @@ function App() {
         <InputSection numRows={numRows} onNumRowsChange={handleNumRowsChange} />
 
         <div className="content-area">
+          <div className="canvas-panel"><Canvas currentStep={currentStep} numRows={numRows} speed={playbackState.speed} /></div>
           <CodePanel currentStep={currentStep} />
-          <Canvas currentStep={currentStep} numRows={numRows} />
         </div>
 
         <ControlPanel

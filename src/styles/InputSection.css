@@ -1,101 +1,22 @@
-.input-section {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.input-group {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.input-label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.input-field {
-  padding: 6px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 14px;
-  width: 80px;
-  text-align: center;
-  transition: border-color 0.2s;
-}
-
-.input-field:focus {
-  border-color: var(--primary-color);
-}
-
-.input-field.error {
-  border-color: var(--error-color);
-}
-
-.sample-buttons {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.sample-btn {
-  padding: 6px 12px;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  font-size: 13px;
-  color: var(--text-secondary);
-  transition: all 0.2s;
-}
-
-.sample-btn:hover {
-  background: var(--primary-color);
-  color: white;
-  border-color: var(--primary-color);
-}
-
-.sample-btn.active {
-  background: var(--primary-color);
-  color: white;
-  border-color: var(--primary-color);
-}
-
-.random-btn {
-  padding: 6px 12px;
-  background: var(--success-color);
-  color: white;
-  border-radius: 6px;
-  font-size: 13px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: background 0.2s;
-}
-
-.random-btn:hover {
-  background: #059669;
-}
-
-.apply-btn {
-  padding: 6px 16px;
-  background: var(--primary-color);
-  color: white;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  transition: background 0.2s;
-}
-
-.apply-btn:hover {
-  background: var(--primary-hover);
-}
-
-.error-message {
-  color: var(--error-color);
-  font-size: 12px;
-  margin-left: 8px;
+/* Compact, single-row controls inherit the application's spacing scale. */
+.input-section { display: flex; align-items: center; gap: 8px; }
+.input-group, .sample-buttons { display: flex; align-items: center; gap: 6px; }
+.input-group { flex: 0 0 auto; }
+.sample-buttons { flex: 0 0 auto; }
+.input-label { color: var(--text-secondary); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.input-field { width: 72px; padding: 4px 8px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-primary); font-size: 12px; text-align: center; }
+.input-field:focus { border-color: var(--primary-color); }
+.input-field.error { border-color: var(--error-color); }
+.sample-btn, .apply-btn, .random-btn { padding: 5px 9px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-secondary); font-size: 11px; white-space: nowrap; }
+.sample-btn:hover, .sample-btn.active { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
+.apply-btn { border-color: var(--primary-color); background: var(--primary-color); color: #fff; }
+.apply-btn:hover { background: var(--primary-hover); }
+.random-btn { display: flex; align-items: center; gap: 4px; border-color: var(--success-color); background: var(--success-color); color: #fff; }
+.random-btn:hover { background: #059669; }
+.error-message { overflow: hidden; margin-left: 4px; color: var(--error-color); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 899px) {
+  .input-section { gap: 4px; padding: 4px; }
+  .sample-buttons { gap: 2px; }
+  .input-label { font-size: 10px; }
+  .sample-btn, .apply-btn, .random-btn { padding: 4px 6px; font-size: 10px; }
 }

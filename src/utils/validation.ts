@@ -6,9 +6,9 @@ export function validateNumRows(value: string): { valid: boolean; error?: string
     return { valid: false, error: '请输入行数' };
   }
   
-  const num = parseInt(trimmed, 10);
-  
-  if (isNaN(num)) {
+  const num = Number(trimmed);
+
+  if (Number.isNaN(num)) {
     return { valid: false, error: '请输入有效的数字' };
   }
   

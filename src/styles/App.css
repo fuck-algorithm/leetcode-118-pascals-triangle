@@ -1,3 +1,4 @@
+/* Space-constrained single-screen layout. */
 .app {
   height: 100vh;
   width: 100vw;
@@ -10,210 +11,76 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px;
+  height: 48px;
+  min-height: 48px;
+  flex: 0 0 48px;
+  padding: 0 12px;
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
-  min-height: 48px;
 }
 
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+.header-left, .header-right, .github-section { display: flex; align-items: center; gap: 8px; }
+.back-link { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+.back-link:hover, .github-link:hover { color: var(--primary-color); }
+.header-center { position: absolute; left: 50%; transform: translateX(-50%); max-width: calc(100% - 300px); }
+.title-link { display: block; overflow: hidden; color: var(--text-primary); font-size: 16px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.title-link:hover { color: var(--primary-color); }
+.header-right { margin-left: auto; }
+.algorithm-idea-btn { display: flex; align-items: center; gap: 4px; padding: 5px 10px; background: var(--primary-color); color: #fff; border-radius: 6px; font-size: 12px; }
+.algorithm-idea-btn:hover { background: var(--primary-hover); }
+.github-link { display: flex; align-items: center; color: var(--text-primary); }
+.github-icon { width: 22px; height: 22px; }
+.star-count { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); font-size: 11px; }
+.star-icon { color: var(--warning-color); }
+
+.app-main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 8px; gap: 8px; }
+.input-section { display: flex; flex: 0 0 44px; min-height: 44px; align-items: center; gap: 8px; overflow: hidden; padding: 6px 12px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; }
+.input-group, .sample-buttons { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; }
+.input-label { font-size: 12px; white-space: nowrap; }
+.input-field { width: 72px; padding: 4px 8px; font-size: 12px; }
+.sample-btn, .apply-btn, .random-btn { padding: 5px 9px; font-size: 11px; white-space: nowrap; }
+.content-area { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 400px); gap: 8px; overflow: hidden; }
+.canvas-panel { grid-column: 1; grid-row: 1; min-width: 0; min-height: 0; position: relative; overflow: hidden; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; }
+.code-panel { grid-column: 2; grid-row: 1; width: auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; }
+.code-container { min-height: 0; }
+.code-panel-header { padding: 6px 10px; }
+.code-panel-title { font-size: 12px; }
+.language-tab { padding: 4px 8px; font-size: 10px; }
+
+.control-panel { display: grid; flex: 0 0 56px; height: 56px; min-height: 56px; grid-template-columns: minmax(0, auto) minmax(120px, 1fr); align-items: center; gap: 12px; padding: 4px 8px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; }
+.control-buttons { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.control-btn { gap: 4px; padding: 5px 8px; font-size: 11px; }
+.speed-control { display: flex; align-items: center; gap: 4px; }
+.speed-label { display: none; }
+.speed-buttons { display: flex; gap: 2px; }
+.speed-btn { padding: 3px 6px; font-size: 10px; }
+.progress-container { width: 100%; }
+.progress-info { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: 10px; }
+
+.wechat-float { position: fixed; right: 20px; bottom: 20px; z-index: 1000; }
+.wechat-float-btn { display: flex; width: 56px; height: 56px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 50%; background: var(--success-color); color: white; font-size: 10px; }
+.wechat-float-btn svg { width: 24px; height: 24px; }
+.wechat-popup { position: absolute; right: 0; bottom: 70px; min-width: 200px; padding: 16px; border-radius: 12px; background: white; text-align: center; }
+.wechat-popup img { width: 180px; height: auto; margin-bottom: 8px; border-radius: 8px; }
+.wechat-popup p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.wechat-popup strong { color: var(--success-color); }
+
+@media (max-width: 1099px) {
+  .content-area { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) clamp(180px, 22vh, 240px); }
+  .canvas-panel { grid-column: 1; grid-row: 1; }
+  .code-panel { grid-column: 1; grid-row: 2; }
 }
 
-.back-link {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--text-secondary);
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.back-link:hover {
-  color: var(--primary-color);
-}
-
-.header-center {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
-.title-link {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.title-link:hover {
-  color: var(--primary-color);
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.algorithm-idea-btn {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  background: var(--primary-color);
-  color: white;
-  border-radius: 6px;
-  font-size: 13px;
-  transition: background 0.2s;
-}
-
-.algorithm-idea-btn:hover {
-  background: var(--primary-hover);
-}
-
-.github-section {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.github-link {
-  display: flex;
-  align-items: center;
-  color: var(--text-primary);
-}
-
-.github-link:hover {
-  color: var(--primary-color);
-}
-
-.github-icon {
-  width: 24px;
-  height: 24px;
-}
-
-.star-count {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-.star-icon {
-  color: var(--warning-color);
-}
-
-.app-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 8px;
-  gap: 8px;
-}
-
-.input-section {
-  background: var(--card-bg);
-  border-radius: 8px;
-  padding: 12px 16px;
-  border: 1px solid var(--border-color);
-}
-
-.content-area {
-  flex: 1;
-  display: flex;
-  gap: 8px;
-  overflow: hidden;
-}
-
-.code-panel {
-  width: 760px;
-  min-width: 640px;
-  background: var(--card-bg);
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.canvas-panel {
-  flex: 1;
-  background: var(--card-bg);
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
-  overflow: hidden;
-  position: relative;
-}
-
-.control-panel {
-  background: var(--card-bg);
-  border-radius: 8px;
-  padding: 12px 16px;
-  border: 1px solid var(--border-color);
-}
-
-.wechat-float {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1000;
-}
-
-.wechat-float-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--success-color);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s, box-shadow 0.2s;
-  font-size: 10px;
-  gap: 2px;
-}
-
-.wechat-float-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-}
-
-.wechat-float-btn svg {
-  width: 24px;
-  height: 24px;
-}
-
-.wechat-popup {
-  position: absolute;
-  bottom: 70px;
-  right: 0;
-  background: white;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  text-align: center;
-  min-width: 200px;
-}
-
-.wechat-popup img {
-  width: 180px;
-  height: auto;
-  border-radius: 8px;
-  margin-bottom: 8px;
-}
-
-.wechat-popup p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.wechat-popup strong {
-  color: var(--success-color);
+@media (max-width: 899px) {
+  .app-main { gap: 4px; padding: 4px; }
+  .input-section { gap: 4px; padding: 4px; }
+  .sample-buttons { gap: 2px; }
+  .input-label { font-size: 10px; }
+  .sample-btn, .apply-btn, .random-btn { padding: 4px 6px; font-size: 10px; }
+  .control-panel { flex-basis: 76px; height: auto; min-height: 76px; grid-template-columns: 1fr; grid-template-rows: auto auto; gap: 4px; }
+  .control-buttons { justify-content: flex-start; }
+  .control-btn { padding: 4px 6px; }
+  .shortcut-hint { display: none; }
+  .progress-container { display: flex; align-items: center; gap: 8px; }
+  .progress-info { min-width: 96px; }
 }

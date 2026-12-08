@@ -24,8 +24,13 @@ export interface LocalVariable {
   changed?: boolean;
 }
 
+export type StepOperation = 'init' | 'visit' | 'insert' | 'compare' | 'done';
+
 export interface AlgorithmStep {
   id: number;
+  operation: StepOperation;
+  narration: string;
+  anchorIds: string[];
   description: string;
   // 当前行高亮（各语言对应的行号）
   highlightLines: Record<Language, number[]>;
@@ -39,7 +44,13 @@ export interface AlgorithmStep {
   completedNodes?: [number, number][];
   // 当前三角形状态
   triangleState: number[][];
-  // 数据流动箭头
+  // 数据流动箭头（多个来源共同参与一次计算）
+  dataFlows?: {
+    from: [number, number];
+    to: [number, number];
+    label: string;
+  }[];
+  // 兼容单来源数据流步骤
   dataFlow?: {
     from: [number, number];
     to: [number, number];

@@ -28,6 +28,8 @@ export const codeDefinitions: CodeDefinition[] = [
       6: ['j'],
       8: ['row.add(1)'],
       10: ['row.add(...)'],
+      13: ['ret.add(row)'],
+      15: ['return ret'],
     },
   },
   {
@@ -46,6 +48,7 @@ export const codeDefinitions: CodeDefinition[] = [
       4: ['i'],
       5: ['j'],
       7: ['c[i][j]'],
+      8: ['return c'],
     },
   },
   {
@@ -69,6 +72,8 @@ export const codeDefinitions: CodeDefinition[] = [
       5: ['ret[i][0]', 'ret[i][i]'],
       6: ['j'],
       7: ['ret[i][j]'],
+      8: ['ret'],
+      10: ['return ret'],
     },
   },
   {
@@ -91,6 +96,8 @@ export const codeDefinitions: CodeDefinition[] = [
       4: ['row'],
       5: ['j'],
       6: ['row[j]'],
+      8: ['ret.push(row)'],
+      10: ['return ret'],
     },
   },
 ];
