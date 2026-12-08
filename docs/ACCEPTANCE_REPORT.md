@@ -5,7 +5,7 @@
 发布提交：`44c1d04`
 GitHub Actions：<https://github.com/fuck-algorithm/leetcode-118-pascals-triangle/actions/runs/48028919772>（成功，Pages deploy job 已完成）
 线上地址：<https://fuck-algorithm.github.io/leetcode-118-pascals-triangle/>
-线上内容核验：本机 HTTPS 请求被重置；备用网页读取受域名安全策略阻止，未能独立读取线上 HTML/JS 核对新文案。
+线上内容核验：Pages 首页 HTTP 200；HTML 引用 `/leetcode-118-pascals-triangle/assets/index-B44GD_kR.js`，该 JS bundle HTTP 200，且已确认包含本轮行开始、行完成/结束的教学旁白。首次请求遇连接重置，重试后成功读取。
 
 ## 本轮变更
 
@@ -32,10 +32,10 @@ GitHub Actions：<https://github.com/fuck-algorithm/leetcode-118-pascals-triangl
 | B1 一票否决项为 0 | PASS（本地可验证项） | 无紫色主题；分镜、代码映射、双输入依赖、边界行教学文案和布局均有测试。 |
 | B2 lint/type-check/build/coverage/E2E 全绿 | PASS（本地最终复跑） | 上述命令均通过；E2E 首次环境波动已重跑闭环。 |
 | B3 Playwright 必过集合 100% | PASS（本地最终复跑） | 最终 15/15。 |
-| B4 AC-001~AC-023 | FAIL / 部分 | 本地清单已有映射；线上页面内容核验和人工动效证据未齐。 |
+| B4 AC-001~AC-023 | FAIL / 部分 | 本地清单已有映射，Pages 线上内容已核验；人工动效证据未齐。 |
 | B5 P0/P1 缺陷为 0 | PASS（本地检查范围） | 本轮单元、构建和最终 E2E 未发现 P0/P1。 |
 | B6 Rubric >= 80 | 未评分 | 未完成参考 Rubric 的正式逐项打分。 |
-| B7 证据完整 | FAIL / 部分 | GitHub Actions 部署成功；本机无法访问 Pages 内容，且缺 1x 录屏、相邻帧截图和 reduced-motion 截图。 |
+| B7 证据完整 | FAIL / 部分 | GitHub Actions 部署和线上 bundle 内容核验成功；仍缺 1x 录屏、相邻帧截图和 reduced-motion 截图。 |
 
 ## 总结
 
