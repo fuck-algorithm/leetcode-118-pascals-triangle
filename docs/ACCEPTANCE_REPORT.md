@@ -1,7 +1,11 @@
 # 验收报告（部署轮次）
 
 日期：2026-12-08
-分支：`feat/ui-deep-enhancement`
+分支：`main`
+发布提交：`44c1d04`
+GitHub Actions：<https://github.com/fuck-algorithm/leetcode-118-pascals-triangle/actions/runs/48028919772>（成功，Pages deploy job 已完成）
+线上地址：<https://fuck-algorithm.github.io/leetcode-118-pascals-triangle/>
+线上内容核验：本机 HTTPS 请求被重置；备用网页读取受域名安全策略阻止，未能独立读取线上 HTML/JS 核对新文案。
 
 ## 本轮变更
 
@@ -28,11 +32,11 @@
 | B1 一票否决项为 0 | PASS（本地可验证项） | 无紫色主题；分镜、代码映射、双输入依赖、边界行教学文案和布局均有测试。 |
 | B2 lint/type-check/build/coverage/E2E 全绿 | PASS（本地最终复跑） | 上述命令均通过；E2E 首次环境波动已重跑闭环。 |
 | B3 Playwright 必过集合 100% | PASS（本地最终复跑） | 最终 15/15。 |
-| B4 AC-001~AC-023 | FAIL / 部分 | 本地清单已有映射；线上部署结果和部分人工动效证据尚待补齐。 |
+| B4 AC-001~AC-023 | FAIL / 部分 | 本地清单已有映射；线上页面内容核验和人工动效证据未齐。 |
 | B5 P0/P1 缺陷为 0 | PASS（本地检查范围） | 本轮单元、构建和最终 E2E 未发现 P0/P1。 |
 | B6 Rubric >= 80 | 未评分 | 未完成参考 Rubric 的正式逐项打分。 |
-| B7 证据完整 | 待部署 | 本地命令证据齐全；Actions 运行、线上版本核验及人工动效截图/录屏需发布后补记。 |
+| B7 证据完整 | FAIL / 部分 | GitHub Actions 部署成功；本机无法访问 Pages 内容，且缺 1x 录屏、相邻帧截图和 reduced-motion 截图。 |
 
 ## 总结
 
-本地门禁通过。完整验收最终状态在部署结果、Rubric 和人工证据闭环后再判定；当前不宣称整体 PASS。
+本地门禁和 GitHub Actions Pages 部署均通过；由于线上页面内容核验受网络限制、Rubric 与人工动效证据未完成，整体验收状态为 **FAIL（证据不完整）**，不宣称整体 PASS。
